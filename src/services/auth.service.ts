@@ -41,4 +41,12 @@ export const authApi = {
       method: "GET",
     });
   },
+
+  saveFCMToken(token: string) {
+    return request({
+      url: `${API_ENDPOINT.AUTH}/save-token`,
+      method: "POST",
+      data: { token },
+    });
+  },
 };

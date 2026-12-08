@@ -13,6 +13,7 @@ import { Stack } from "expo-router";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
+import * as Notifications from "expo-notifications";
 import { StatusBar } from "expo-status-bar";
 
 function RootNavigator() {
@@ -23,6 +24,14 @@ function RootNavigator() {
 
   const isAuthenticated = !!user;
 
+  Notifications.setNotificationHandler({
+    handleNotification: async () => ({
+      shouldPlaySound: true,
+      shouldSetBadge: true,
+      shouldShowBanner: true,
+      shouldShowList: true,
+    }),
+  });
   return (
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name="index" />

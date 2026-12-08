@@ -1,0 +1,6 @@
+virtualStoreDir: .pnpm
+virtualStoreDirMaxLength: 30
+
+allowBuilds:
+  '@firebase/util': true
+  protobufjs: true
